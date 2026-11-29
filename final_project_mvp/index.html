@@ -264,10 +264,30 @@ select.field { cursor: pointer; }
   letter-spacing: .04em;
 }
 .login-mark .logo-mark {
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   display: block;
   border-radius: 50%;
+  flex: none;
+}
+
+/* 手机端没有左侧品牌栏，改用卡片里这行 */
+.mobile-brand {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.mobile-brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: block;
   flex: none;
 }
 
@@ -616,11 +636,18 @@ select.field { cursor: pointer; }
 
 .wordmark {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 10px;
   cursor: pointer;
   flex: none;
   line-height: 1;
+}
+.wordmark .wm-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: block;
+  flex: none;
 }
 .wordmark .zh {
   font-family: var(--serif);
@@ -2077,6 +2104,7 @@ select.field { cursor: pointer; }
 @media (max-width: 900px) {
   .login-page { grid-template-columns: 1fr; }
   .login-left { display: none; }
+  .mobile-brand { display: flex; }
   .login-right { min-height: 100vh; padding: 40px 26px; }
 
   .topbar-inner {
@@ -2183,6 +2211,7 @@ select.field { cursor: pointer; }
   .mast-left h1 { font-size: 25px; }
   .mast-right { flex-direction: column; }
   .wordmark .zh { font-size: 16px; }
+  .wordmark .wm-logo { width: 26px; height: 26px; }
   .topbar-right .btn .txt { display: none; }
   .section-head .num { display: none; }
   .profile-info h2 .link-btn { display: block; margin: 7px 0 0; }
@@ -2226,6 +2255,11 @@ select.field { cursor: pointer; }
   <div class="login-right">
     <div class="login-card">
 
+      <div class="mobile-brand">
+        <img src="assets/logo-mark-192.png" alt="">
+        <span>CampusLoop</span>
+      </div>
+
       <div class="auth-steps" id="authSteps"></div>
 
       <div class="auth-head">
@@ -2251,6 +2285,7 @@ select.field { cursor: pointer; }
   <header class="topbar">
     <div class="topbar-inner">
       <div class="wordmark" data-view="home">
+        <img class="wm-logo" src="assets/logo-mark-192.png" alt="">
         <span class="zh">CampusLoop</span>
       </div>
 
