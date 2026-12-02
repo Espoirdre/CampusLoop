@@ -26,7 +26,7 @@
 
 **What changed since the proposal**
 
-- **Product — narrower than promised, not wider.** The shared-database mode was built and verified end to end against a live hosted database in November: a post created in one browser appeared in a second, unrelated browser. That database was then removed, so **the submitted build runs in local mode only**. Two devices do not share data, and we claim no public deployment.
+- **Product — narrower than promised, not wider.** The shared-database mode was built and verified end to end against a live hosted database in November: a post created in one browser appeared in a second, unrelated browser. That database was then removed, so **the submitted build runs in local mode only**. Two devices do not share data. A static copy of the page is still reachable on a public host, but every visitor gets their own local dataset — we are **not** claiming a shared deployment.
 - **Scope — nothing was added.** The three boards, search, filters, detail view and publish form are the same set described in row 5. No feature was added after the proposal.
 - **Evidence — no new discovery.** Row 3 is carried forward unchanged. The only customer evidence we hold is still the two conversations recorded there.
 - **Decision — continue.** The need was not contradicted by anything we learned; what we lack is trial evidence, not scope. That is what the next section reports.
