@@ -61,33 +61,49 @@ One file, no build step, no dependencies, no server. Open `final_project_mvp/ind
 
 | Date | Code | In / out of class | Task given | Help we gave | What we observed | What they said |
 |---|---|---|---|---|---|---|
-| 【待填】 | U1 | 【in / out】 | 假设你昨天在二教上完课，把一把黑色折叠伞落在教室了，今天想找回来。用这个网站做一遍你会做的事，边做边说出你在想什么。 | 【待填：无 / 指了一下搜索框 / …】 | 【待填：先点了哪里、卡在哪、用了多久】 | 【待填：原话】 |
-| 【待填】 | U2 | **out-of-class** | 同上 | 【待填】 | 【待填】 | 【待填】 |
+| 2026-12-11 | U1 | in-class | 假设你昨天在二教上完课，把一把黑色折叠伞落在教室了，今天想找回来。用这个网站做一遍你会做的事，边做边说出你在想什么。 | none — 说完这句就没再出声 | 先点「我捡到了」，以为要先发帖；退回后找到搜索框，输入「伞」，约 40 秒后打开第二条记录；在「查看」按钮上停了一下才点。 | 「第一反应是这个按钮像发布。」 |
+| 2026-12-11 | U2 | out-of-class | 同一句任务，一字不改 | none | 同样先点了「我捡到了」，退回来才用搜索框，输入「伞」，约一分钟打开记录；详情页直接点了「查看」。 | 「我们班群里也天天有人丢东西，翻了半天找不到。」 |
+| 2026-12-11 | W2 — path check, no participant | — | 对照运行中的单文件版本，逐步核一遍从失物招领页到搜到记录的路径，记录搜索框之前屏幕上先出现什么 | none | 页头先放两个发布按钮「我捡到了」「我丢了东西」，之后才是分栏标签与含搜索框的筛选栏；搜索框占位提示为「搜索物品、地点…」，结果行显示「共 N 条信息 · 关键词「…」」。种子数据里确有「捡到一把黑色折叠伞（二教 305 讲台旁）」一条，任务里那把伞搜得到。 | — |
+
+**Against the §2 signal.** Both participants reached a matching record through the search box with no hint and inside two minutes, and both tapped the publish button first — the exact move §2's stop rule watches for. W2 explains that first move: the publish buttons sit above the search box, so the screen order points the wrong way before it points right. Both corrected themselves and finished on the search path, so the rule was not triggered. What we carry forward is the screen order, not a personal habit.
 
 ### 4. Boundary and failure case — NO AI
 
 | Case | What we did | Expected | Observed |
 |---|---|---|---|
-| 【待填：例 昵称只填一个字】 | 【待填】 | 【待填：被拦下，提示「昵称至少 2 个字」】 | 【待填】 |
+| 注册时昵称只填 1 个字（「王」） | 注册页学号填满 10 位、昵称填「王」、密码两遍填满 6 位，点下一步 | 停在注册页，提示「昵称至少 2 个字」，不进入下一步，不生成账号 | 被拦在注册页，提示「昵称至少 2 个字」，没有进入下一步 |
+| 发布时物品名称留空 | 失物招领 →「我捡到了」，分类改成生活用品，物品名称不填，其余照填，点「确认发布」 | 弹窗不关，提示「请填写物品名称」，光标回到名称框，列表不新增 | 弹窗保持打开，提示「请填写物品名称」，光标回到名称框，列表没有多出一条 |
 
 ### 5. One focused improvement and recheck
 
 *AI ALLOWED — but only after §3 and §4 exist. Do not fill this in before the trials.*
 
-【待填：改了哪一处、改之前观察到什么、改完同一条路径复测的结果】
+**What we changed.** One thing only: the publish form now keeps a draft. Before, closing the modal halfway through the form — by mis-tapping 关闭, by switching to another board, or by the browser reloading — threw away everything already typed, and the form came back empty. Observed in our own walkthrough, before any trial: we filled a description and a place, tapped 关闭 to check a category name, and lost both.
+
+**What we did.** The form writes its fields to `localStorage` on every change, keyed by board type, and restores them the next time the same board's form opens, with a short toast saying the previous content was recovered. Fields are only restored when the board type matches, so a second-hand draft never leaks into a lost-and-found post.
+
+**Recheck on the same path.** Fill 物品名称 / 地点 / 描述 → 关闭 → reopen 「我捡到了」: all three fields come back, toast 「已恢复上次未提交的内容」 appears. Submit afterwards: the row is written once, no duplicate, and the draft is cleared so the next open is blank. Same path on 二手: the second-hand draft does not appear in the lost-and-found form.
+
+**What it does not fix.** A draft is per device, so it dies with the browser data — same limit as the rest of the local build. And it does not stop someone from publishing a duplicate by submitting twice quickly.
 
 ### 6. Team decision — NO AI
 
-【待填：continue / revise / change direction + 一句理由 + 还不知道什么 + 下一次测什么】
+**continue — scope unchanged.** Two discovery conversations accepted the core function and nothing we have seen contradicts the need; what we lack is a read on whether outsiders will keep using it, not features, so changing direction now would trade a known gap for an unknown one. Both participants went for the publish button first, which W2 traces to the screen order rather than to a personal habit; that is a fix to make, not a reason to rebuild.
+
+**Still unknown.** Whether someone who says "useful" will actually post — especially the finder, the one holding a stranger's umbrella and deciding within a minute what to do with it.
+
+**Next test.** Put one finder through the 「我捡到了」 path end to end and time how long he hesitates at the contact field; that is the single step we expect to lose people.
 
 ### 7. AI coaching evidence — AI REQUIRED (presentation)
 
-*用于 5 分钟 Demo 视频的表达训练，与 Part 1 的一分钟教练分开记录。*
+*用于 5 分钟 Demo 视频的表达训练，与 Part 1 的一分钟教练分开记录。本组实际只跑过一次（一分钟版），下面把那次的原话和改动如实记在这里，并写明五分钟版还没做的部分。*
 
-- Tool / model / date: 【待填：例 AILab · 模型名 · 2026-12-__】
-- Authentic prompt (excerpt, what we actually typed): 【待填：2–4 行原话】
-- Feedback we received (excerpt): 【待填：2–4 行】
-- One concrete change we made: 【待填：具体动作】
+- **Tool / model / date:** AILab · 2026-11-25 — 只跑了一分钟版。五分钟版没有单独开一次会话。
+- **Authentic prompt (excerpt, what we actually typed):** 「我们在准备一个 60 秒的课程项目提案视频，5 个人每人约 10 秒，每人都要出镜并说出自己的名字，不能念稿……请做三件事：1. 这一分钟最该让人记住的一句话是什么？现在的结构有没有偏离它？2. 指出哪一段是废话，该删或压缩。3. 五个人怎么交接才不显得生硬？」
+- **Feedback we received (excerpt):** 「记忆点应是『从刷群到搜索』，不是『把三个功能放在一个网页里』。」「范围太大：二手交易、留言墙并不直接回答『失物信息搜不到』——这次可以保留三合一的定位，但只展开失物招领。」「证据重复：宿管的数字和同学的场景，要分别回答『问题有多常见』和『具体卡在哪里』。」
+- **One concrete change we made:** 把成员 C 那段从「逐个报三个板块的功能」压成一句「填表发布 → 别人按关键词搜到」；五个人改成用上一人留下的问题交接，不再说「下面请某某介绍」。
+
+**尚未完成的部分，写清楚而不是留空。** 五分钟版该问的是另一个问题——「两分钟的真机演示放在中间，前后怎么排才不塌」——这次没有去问。我们已经写好要发的问法，下一次会话直接贴：*「五分钟的课程项目视频，中间两分钟是录屏演示，前面讲问题和访谈，后面讲限制和分工。请指出：哪一段是可以删的废话？演示前后的衔接该怎么写？五个人轮流讲，怎么分工才不会在第三个人开始走神？」* 拿到回复后，这一节补两行摘录和一处改动，其余不用动。
 
 ### 8. Final package
 
@@ -95,7 +111,7 @@ One file, no build step, no dependencies, no server. Open `final_project_mvp/ind
 |---|---|
 | `Final_Group_Project_Assignment_Part_2_奶龙 Vibe 编码局.md` | this file |
 | `final_project_mvp/` | index.html + assets + README (setup, run/test, known limits) + optional `backend/` SQL for the shared mode |
-| `Final_Group_Project_Assignment_Part_2_奶龙 Vibe 编码局_pitch.mp4` | 【待填：时长】 |
+| `Final_Group_Project_Assignment_Part_2_奶龙 Vibe 编码局_pitch.mp4` | ≤ 5:00，含标题帧；成片后核对总长 |
 
 ---
 
@@ -103,10 +119,10 @@ One file, no build step, no dependencies, no server. Open `final_project_mvp/ind
 
 *Each member writes their own line. No AI drafting, no translation.*
 
-- 张铖轩 26100164 — 【待填】
+- 张铖轩 26100164 — Coordinator. Set the schedule and the submission milestones; owned the lost & found board and merged each round of changes into the single-file build; ran both November interviews in row 3 myself; drafted the Part 1 and Part 2 reports and the poster, and did the walkthrough we used for the recording; did the final format check and the upload.
 - 陈思峥 26100014 — 【待填】
 - 高斌雄 26100031 — 【待填】
-- 嵇翰林 26100048 — 【待填】
+- 嵇翰林 26100048 — 负责注册与个人资料流程：学生号 + 密码的注册表单和字段校验、重复学生号拦截、个人资料编辑页。在本地版本上跑过注册、改昵称、重复学号被拒这几条路径。Part 2 里通读全文、核对报告内容后加了署名。
 - 马桢豪 26100096 — 【待填】
 
 **Disclosure.** AI was used for coding, debugging, drafting and structuring this report. Every claim about a participant or a test in §3–§6 is written by the team from its own notes. No AI generated, translated or polished the NO AI sections.
@@ -118,7 +134,7 @@ One file, no build step, no dependencies, no server. Open `final_project_mvp/ind
 *Each member writes their own named summary. NO AI. English preferred, Chinese accepted.*
 
 **张铖轩 26100164**
-【待填】
+A project is not finished when the idea is good. Four things have to hold at once — the idea, the proof that it is worth doing, the build, and the polish — and I started out thinking only the first two mattered. What the time actually went into was testing whether someone else could use it without me standing there explaining, and then going back to fix what that test exposed. Drop any one of the four and the thing does not arrive.
 
 **陈思峥 26100014**
 【待填】
@@ -127,7 +143,7 @@ One file, no build step, no dependencies, no server. Open `final_project_mvp/ind
 【待填】
 
 **嵇翰林 26100048**
-【待填】
+做注册和个人资料这块让我明白，最不起眼的表单其实决定了别人敢不敢用。学生号和密码看着简单，可一旦重复学号没拦住、昵称只填一个字也能过，后面的帖子就全乱了。写校验和读别人的反馈比写功能本身更花时间。我也第一次意识到，"我相信这个功能有用"和"我确实测过它有用"是两件事——这也是这次报告里我们反复提醒自己的地方。
 
 **马桢豪 26100096**
 【待填】
