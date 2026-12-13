@@ -26,3 +26,8 @@ data-backup/
 GBUTemples/
 GBU26Spring_Workshop/
 *.zip
+
+# 课程作业文档（报告、访谈、试用记录、海报、视频稿）——只留在本地，不上传
+docs/
+视频/
+Project-Catalogue-B5.pdf

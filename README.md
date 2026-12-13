@@ -7,7 +7,7 @@
 **在线预览**：<https://espoirdre.github.io/CampusLoop/>  
 **代码仓库**：<https://github.com/Espoirdre/CampusLoop>
 
-<img src="docs/qrcode.png" width="190" alt="扫码在手机上打开">
+<img src="qrcode.png" width="190" alt="扫码在手机上打开">
 
 手机扫码直接打开，建议在浏览器菜单里「添加到主屏幕」，用起来跟 App 差不多。
 
@@ -17,7 +17,7 @@
 > 换设备、换浏览器、清理缓存都会看不到，同学之间也不互通。
 > 想让多人共用一套数据，需要接云端数据库（见「下一步可以做」）。
 
-![首页](docs/screenshots/02-home.jpg)
+![首页](screenshots/02-home.jpg)
 
 ---
 
@@ -80,27 +80,27 @@
 
 | 登录入口（二选一） | 注册新账号 |
 | --- | --- |
-| ![登录入口](docs/screenshots/01-login.jpg) | ![注册](docs/screenshots/01c-register.jpg) |
+| ![登录入口](screenshots/01-login.jpg) | ![注册](screenshots/01c-register.jpg) |
 
 | 失物招领 | 二手市场 |
 | --- | --- |
-| ![失物招领](docs/screenshots/03-lost.jpg) | ![二手市场](docs/screenshots/05-market.jpg) |
+| ![失物招领](screenshots/03-lost.jpg) | ![二手市场](screenshots/05-market.jpg) |
 
 | 信息详情（左右分栏） | 留言墙 |
 | --- | --- |
-| ![详情](docs/screenshots/04-detail.jpg) | ![留言墙](docs/screenshots/06-wall.jpg) |
+| ![详情](screenshots/04-detail.jpg) | ![留言墙](screenshots/06-wall.jpg) |
 
 | 认证向导 · 核验身份 | 认证向导 · 验证密码 |
 | --- | --- |
-| ![核验身份](docs/screenshots/01b-login-sid.jpg) | ![验证密码](docs/screenshots/01d-login-pwd.jpg) |
+| ![核验身份](screenshots/01b-login-sid.jpg) | ![验证密码](screenshots/01d-login-pwd.jpg) |
 
 | 个人中心（可编辑资料） | 编辑资料弹窗 |
 | --- | --- |
-| ![个人中心](docs/screenshots/09-profile.jpg) | ![编辑资料](docs/screenshots/10-profile-edit.jpg) |
+| ![个人中心](screenshots/09-profile.jpg) | ![编辑资料](screenshots/10-profile-edit.jpg) |
 
 | 发布表单 | 移动端 |
 | --- | --- |
-| ![发布](docs/screenshots/07-publish.jpg) | ![移动端](docs/screenshots/08-mobile.jpg) |
+| ![发布](screenshots/07-publish.jpg) | ![移动端](screenshots/08-mobile.jpg) |
 
 ---
 
@@ -171,7 +171,7 @@ npx serve .
 │   ├── keyboard.jpg        #   机械键盘
 │   ├── fridge.jpg          #   迷你冰箱
 │   └── basketball.jpg      #   篮球
-├── docs/screenshots/       # README 用截图
+├── screenshots/       # README 用截图
 ├── CHANGELOG.md            # 版本改动记录
 └── README.md
 ```
