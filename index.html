@@ -515,6 +515,11 @@ select.field { cursor: pointer; }
 .auth-choice .ar { color: var(--ink-4); flex: none; transition: color .2s, transform .2s; }
 .auth-choice:hover .ar { color: var(--accent); transform: translateX(3px); }
 
+/* 入口第三个：演示账号，虚线边框和两枚账号入口区分开 */
+.auth-choice.is-demo { border-style: dashed; background: var(--paper-2); }
+.auth-choice.is-demo .ic { color: var(--accent); border-color: rgba(179, 67, 43, .35); }
+.auth-choice.is-demo:hover { border-color: var(--accent); }
+
 .auth-reg { display: grid; gap: 14px; }
 .auth-reg .login-field label { font-size: 11px; }
 .auth-reg-foot { margin-top: 2px; font-size: 11px; color: var(--ink-4); letter-spacing: .02em; }
@@ -5913,6 +5918,12 @@ var AUTH_VIEW = {
             '<span>用注册过的学号和密码进入</span></span>' +
           '<span class="ar">' + icon('arrow', 15) + '</span>' +
         '</button>' +
+        '<button type="button" class="auth-choice is-demo" data-act="auth-demo">' +
+          '<span class="ic">' + icon('eye', 16) + '</span>' +
+          '<span class="tx"><b>演示账号</b>' +
+            '<span>免注册，点一下直接进站看演示</span></span>' +
+          '<span class="ar">' + icon('arrow', 15) + '</span>' +
+        '</button>' +
       '</div>' +
       '<div class="auth-hint">' + (Cloud.on
         ? '注册的账号会同步到云端，换台设备也能登录。'
@@ -6257,20 +6268,24 @@ function finishLogin() {
   toast('欢迎回来，' + user.name, 'ok');
 }
 
-function fillDemoAccount() {
-  var account = ACCOUNTS[0];
+function enterDemoAccount() {
+  var demo = { sid: '2026099001', name: '演示同学', pwd: 'campusloop-demo' };
+  var local = getLocalAccount(demo.sid);
 
-  AUTH.sid = account.sid;
-  AUTH.name = profileName(account.sid) || account.name;
+  /* 第一次点：在本机建一个固定的演示账号；已存在就复用 */
+  if (!local) {
+    createLocalAccount(demo.sid, demo.name, demo.pwd);
+    local = getLocalAccount(demo.sid);
+  }
+
+  AUTH.mode = 'login';
+  AUTH.sid = demo.sid;
+  AUTH.name = profileName(demo.sid) || (local && local.name) || demo.name;
   AUTH.fails = 0;
-  AUTH.needCode = false;
-  AUTH.step = 'pwd';
-  renderAuth();
+  AUTH.remember = true;
+  AUTH.notify = true;
 
-  var input = $('#loginPwd');
-  if (input) input.value = DEMO_PASSWORD;
-
-  toast('已填入演示账号与密码，直接点「验证并登录」');
+  finishLogin();
 }
 
 function normalizePwd(raw) {
@@ -6646,7 +6661,7 @@ function bindEvents() {
         break;
 
       case 'auth-demo':
-        fillDemoAccount();
+        enterDemoAccount();
         break;
 
       case 'auth-fillpwd':
